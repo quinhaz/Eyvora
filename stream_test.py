@@ -42,8 +42,13 @@ tobii.tobii_device_create(api, device_url, 1, ctypes.byref(device))
 def on_gaze(gaze_ptr, user_data):
     gaze = gaze_ptr.contents
     if gaze.validity == 1:
-        x, y = gaze.position_xy, gaze.position_xy
+        x = gaze.position_xy[0]
+        y = gaze.position_xy[1]
         print(f"Gaze X: {x:.3f}, Y: {y:.3f}")
+
+# (0.000, 0.000) top-left
+# (0.500, 0.500) exact center
+# (1.000, 1.000) bottom-right
 
 gaze_cb = GAZE_CALLBACK(on_gaze)
 tobii.tobii_gaze_point_subscribe(device, gaze_cb, None)
