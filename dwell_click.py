@@ -1,15 +1,22 @@
 import ctypes
+from ctypes import wintypes
 import math
 import threading
 import time
 import tkinter as tk
 
-# --- SETTINGS ---
-DWELL_TIME = 2.5      # secs to stare before clicking 
-DWELL_RADIUS = 65      # pixels the eyes can drift while staring
-SMOOTHING = 0.35       # gaze responsiveness (0.1 = smooth, 0.5 = fast)
-COOLDOWN = 2.0         # secs to wait after a click before starting a new dwell
+try:
+    ctypes.windll.shcore.SetProcessDpiAwareness(1)
+except Exception:
+    ctypes.windll.user32.SetProcessDPIAware()
 
+# --- SETTINGS ---
+DWELL_TIME = 2.5       # Seconds to hold gaze before clicking
+DWELL_RADIUS = 65      # Pixel tolerance while holding gaze
+SMOOTHING = 0.35       # Gaze responsiveness (0.1 = smooth, 0.5 = fast)
+COOLDOWN = 2.0         # Seconds to pause after a click
+
+# --- SET UP TOBII STREAM ENGINE ---
 DLL_PATH = r"C:\Program Files\Tobii\Tobii EyeX\tobii_stream_engine.dll"
 tobii = ctypes.CDLL(DLL_PATH)
 
@@ -42,6 +49,37 @@ if not device_url:
 device = ctypes.c_void_p()
 tobii.tobii_device_create(api, device_url, 1, ctypes.byref(device))
 
+# --- MODERN WINDOWS SENDINPUT CLICK HELPER ---
+class MOUSEINPUT(ctypes.Structure):
+    _fields_ = [
+        ("dx", wintypes.LONG),
+        ("dy", wintypes.LONG),
+        ("mouseData", wintypes.DWORD),
+        ("dwFlags", wintypes.DWORD),
+        ("time", wintypes.DWORD),
+        ("dwExtraInfo", ctypes.POINTER(wintypes.ULONG)),
+    ]
+
+class INPUT(ctypes.Structure):
+    class _INPUT(ctypes.Union):
+        _fields_ = [("mi", MOUSEINPUT)]
+    _anonymous_ = ("_input",)
+    _fields_ = [
+        ("type", wintypes.DWORD),
+        ("_input", _INPUT),
+    ]
+
+def perform_left_click(x, y):
+    ctypes.windll.user32.SetCursorPos(int(x), int(y))
+    time.sleep(0.02)
+
+    down = INPUT(type=0, mi=MOUSEINPUT(dwFlags=0x0002))  # MOUSEEVENTF_LEFTDOWN
+    up = INPUT(type=0, mi=MOUSEINPUT(dwFlags=0x0004))    # MOUSEEVENTF_LEFTUP
+
+    ctypes.windll.user32.SendInput(1, ctypes.byref(down), ctypes.sizeof(INPUT))
+    time.sleep(0.05)
+    ctypes.windll.user32.SendInput(1, ctypes.byref(up), ctypes.sizeof(INPUT))
+
 # --- GAZE TRACKING ---
 smooth_x, smooth_y = 0.5, 0.5
 running = True
@@ -64,12 +102,6 @@ def tobii_loop():
 
 threading.Thread(target=tobii_loop, daemon=True).start()
 
-def perform_left_click(x, y):
-    ctypes.windll.user32.SetCursorPos(int(x), int(y))
-    ctypes.windll.user32.mouse_event(0x0002, 0, 0, 0, 0)  # left-down
-    time.sleep(0.05)
-    ctypes.windll.user32.mouse_event(0x0004, 0, 0, 0, 0)  # left-up
-
 # --- TRANSPARENT DWELL OVERLAY ---
 root = tk.Tk()
 root.overrideredirect(True)
@@ -81,7 +113,7 @@ screen_w = root.winfo_screenwidth()
 screen_h = root.winfo_screenheight()
 root.geometry(f"{screen_w}x{screen_h}+0+0")
 
-# click-through window styles
+# click-through overlay window so clicks hit whatever is underneath
 hwnd = ctypes.windll.user32.GetParent(root.winfo_id())
 styles = ctypes.windll.user32.GetWindowLongW(hwnd, -20)
 ctypes.windll.user32.SetWindowLongW(hwnd, -20, styles | 0x80000 | 0x20)
@@ -90,9 +122,8 @@ canvas = tk.Canvas(root, width=screen_w, height=screen_h, bg="black", highlightt
 canvas.pack()
 
 RADIUS = 38
-
-outer_circle = canvas.create_oval(0, 0, RADIUS*2, RADIUS*2, outline="#00E5FF", width=2)
-inner_dot = canvas.create_oval(0, 0, 12, 12, fill="#00E5FF", outline="")
+outer_circle = canvas.create_oval(0, 0, RADIUS*2, RADIUS*2, outline="#FF00FB", width=2)
+inner_dot = canvas.create_oval(0, 0, 12, 12, fill="#FF00FB", outline="")
 progress_arc = canvas.create_arc(
     0, 0, RADIUS*2, RADIUS*2,
     start=90, extent=0, style=tk.ARC, outline="#00FF88", width=6
@@ -109,6 +140,10 @@ def update_overlay():
     py = int(smooth_y * screen_h)
     now = time.time()
 
+    # continuously move the real Windows mouse cursor so buttons hover
+    ctypes.windll.user32.SetCursorPos(px, py)
+
+    # move the visual ring to match
     canvas.coords(outer_circle, px - RADIUS, py - RADIUS, px + RADIUS, py + RADIUS)
     canvas.coords(inner_dot, px - 6, py - 6, px + 6, py + 6)
     canvas.coords(progress_arc, px - RADIUS, py - RADIUS, px + RADIUS, py + RADIUS)
@@ -119,7 +154,6 @@ def update_overlay():
         root.after(16, update_overlay)
         return
 
-    # check if user staring near ANCHOR POINT
     if anchor_x is None:
         anchor_x, anchor_y = px, py
         dwell_start = now
@@ -129,26 +163,23 @@ def update_overlay():
             elapsed = now - dwell_start
             progress = min(elapsed / DWELL_TIME, 1.0)
             
-            # draw clockwise progress ring (0 to -359.9 degrees)
             angle = -359.9 * progress
             canvas.itemconfig(progress_arc, extent=angle)
 
-            # trigger click when ring completes
             if progress >= 1.0:
-                print(f"Dwell click triggered at ({px}, {py})!")
+                print(f"Clicked at ({px}, {py})!")
                 perform_left_click(px, py)
                 last_click_time = now
                 anchor_x = None
                 canvas.itemconfig(progress_arc, extent=0)
         else:
-            # eyes moved away—reset the anchor and progress ring
             anchor_x, anchor_y = px, py
             dwell_start = now
             canvas.itemconfig(progress_arc, extent=0)
 
     root.after(16, update_overlay)
 
-print(f"Dwell-click active ({DWELL_TIME}s hold)! Press Ctrl+C in terminal to stop.")
+print(f"Hover & Dwell-click active ({DWELL_TIME}s hold)! Press Ctrl+C in terminal to stop.")
 update_overlay()
 
 try:

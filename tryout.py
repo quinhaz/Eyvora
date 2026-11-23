@@ -11,7 +11,7 @@
 #     left = gaze_data['left_gaze_point_on_display_area']
 #     right = gaze_data['right_gaze_point_on_display_area']
 #     print(f"Left eye: {left} \t Right eye: {right}")
-
+ 
 # # Collect data for 5 seconds
 # my_eyetracker.subscribe_to(tr.EYETRACKER_GAZE_DATA, gaze_data_callback, as_dictionary=True)
 # time.sleep(5)

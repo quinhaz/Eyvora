@@ -91,8 +91,8 @@ canvas.pack()
 
 # draw gaze bubble (outer glow + inner core)
 RADIUS = 35
-outer_circle = canvas.create_oval(0, 0, RADIUS*2, RADIUS*2, outline="#00E5FF", width=4)
-inner_circle = canvas.create_oval(0, 0, 16, 16, fill="#00E5FF", outline="")
+outer_circle = canvas.create_oval(0, 0, RADIUS*2, RADIUS*2, outline="#FF00FB", width=4)
+inner_circle = canvas.create_oval(0, 0, 16, 16, fill="#FF00FB", outline="")
 
 def update_overlay():
     px = int(smooth_x * screen_w)
