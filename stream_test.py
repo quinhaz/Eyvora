@@ -54,10 +54,7 @@ def on_gaze(gaze_ptr, user_data):
     global smooth_x, smooth_y
     gaze = gaze_ptr.contents
     if gaze.validity == 1:
-        raw_x = gaze.position_xy
-        raw_y = gaze.position_xy
-        # x_samples.append(gaze.position_xy[0])
-        # y_samples.append(gaze.position_xy[1])
+        raw_x, raw_y = tuple(gaze.position_xy)
         smooth_x = (SMOOTHING * raw_x) + ((1 - SMOOTHING) * smooth_x)
         smooth_y = (SMOOTHING * raw_y) + ((1 - SMOOTHING) * smooth_y)
 
@@ -67,8 +64,8 @@ tobii.tobii_gaze_point_subscribe(device, gaze_cb, None)
 #  ---------------------------------------------------------------------------
 def tobii_loop():
     while running:
-        tobii.tobii_wait_for_callbacks(1, ctypes.byref(device))
         tobii.tobii_device_process_callbacks(device)
+        time.sleep(0.01)
 
 # run Tobii data collection in a background thread so the UI stays smooth
 threading.Thread(target=tobii_loop, daemon=True).start()
