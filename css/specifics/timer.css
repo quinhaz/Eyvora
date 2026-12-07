@@ -1,0 +1,74 @@
+.timer-content {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+    padding-block: clamp(7rem, 18vh, 12rem) clamp(7rem, 23vh, 14rem);
+}
+
+.timer-options {
+    width: min(100%, 62rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-self: center;
+    margin-block: auto;
+}
+
+.timer-clock {
+    position: relative;
+    display: block;
+    width: clamp(5.5rem, 11vw, 11rem);
+    aspect-ratio: 1;
+    border: clamp(0.35rem, 0.65vw, 0.6rem) solid #bfd0a1;
+    border-radius: 50%;
+}
+
+.timer-clock::before,
+.timer-clock::after {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    width: 0.4rem;
+    border-radius: 99px;
+    background: #bfd0a1;
+    content: "";
+    transform-origin: bottom center;
+}
+
+.timer-clock::before {
+    height: 38%;
+    transform: translateX(-50%);
+}
+
+.timer-clock::after {
+    height: 27%;
+    transform: translateX(-50%) rotate(58deg);
+}
+
+.timer-clock--half::after {
+    transform: translateX(-50%) rotate(180deg);
+}
+
+.timer-clock--hour::after {
+    height: 40%;
+    transform: translateX(-50%);
+}
+
+.timer-options .choice-card__label {
+    width: min(100%, 13rem);
+}
+
+@media (max-width: 600px) {
+    .timer-options {
+        gap: 0.5rem;
+    }
+
+    .timer-clock {
+        width: clamp(3.75rem, 18vw, 6rem);
+    }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+    .timer-content {
+        padding-block: 3.5rem 4rem;
+    }
+}

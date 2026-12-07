@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123d35">
+    <title>Environment Settings | EYVORA</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/specifics/environment.css">
+</head>
+<body>
+    <main class="screen setup-screen environment-screen">
+        <a class="screen-home" href="../index.html" aria-label="Return to welcome"></a>
+        <section class="screen-content environment-content">
+            <header class="screen-heading">
+                <h1>Environment Settings</h1>
+                <p>It’s time to choose your preferences for the session!</p>
+            </header>
+            <div class="choice-grid environment-options" aria-label="Choose an environment">
+                <a class="choice-card" href="environment.html" data-setting="environment" data-value="levada">
+                    <span class="choice-card__icon environment-icon--levada" aria-hidden="true"></span>
+                    <span class="choice-card__label">Levada</span>
+                </a>
+                <a class="choice-card" href="sound-settings.html" data-setting="environment" data-value="beach">
+                    <span class="choice-card__icon environment-icon--beach" aria-hidden="true"></span>
+                    <span class="choice-card__label">Beach</span>
+                </a>
+            </div>
+        </section>
+        <nav class="screen-navigation" aria-label="Environment navigation">
+            <a class="button" href="eye-setup.html"><span aria-hidden="true">←</span> Back</a>
+        </nav>
+    </main>
+    <script src="../../js/app.js"></script>
+</body>
+</html>

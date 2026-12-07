@@ -1,0 +1,28 @@
+.environment-content {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-block: clamp(7rem, 18vh, 12rem) clamp(7rem, 23vh, 14rem);
+}
+
+.environment-options {
+    width: min(100%, 50rem);
+    align-self: center;
+    margin-block: auto;
+}
+
+.environment-icon--levada {
+    background-image: url("../../assets/buttons/footsteps.png");
+}
+
+.environment-icon--beach {
+    background-image: url("../../assets/buttons/coast.png");
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+    .environment-content {
+        padding-block: 3.5rem 4rem;
+    }
+}

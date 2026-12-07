@@ -1,0 +1,18 @@
+.experience-screen--dive {
+    --scene-fallback: #087c9c;
+    background-image: url("../../assets/bgs/dive.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.experience-screen--dive .experience-target--dive {
+    top: 24%;
+    right: 8%;
+}
+
+@media (max-width: 600px) {
+    .experience-screen--dive .experience-target--dive {
+        top: 35%;
+        right: 7%;
+    }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123d35">
+    <title>Sound Level - | EYVORA</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/specifics/sound-level.css">
+    <link rel="stylesheet" href="../../css/specifics/sound-level-down.css">
+</head>
+<body>
+    <main class="screen setup-screen sound-level-screen sound-level-screen--down" data-volume="1">
+        <a class="screen-home" href="../index.html" aria-label="Return to welcome"></a>
+        <section class="screen-content sound-level-content">
+            <header class="screen-heading">
+                <h1>Sound Settings</h1>
+                <p>Please set your sound preferences</p>
+            </header>
+            <div class="volume-controls" aria-label="Adjust sound level">
+                <a class="volume-control volume-control--selected" href="sound-level-down.html" data-setting="volume" data-value="1" aria-label="Lower sound">
+                    <span class="volume-symbol" aria-hidden="true">−</span>
+                    <!-- <span class="volume-dwelling" aria-hidden="true">−</span> -->
+                    
+                </a>
+                <a class="volume-control" href="sound-level-up.html" data-setting="volume" data-value="2" aria-label="Raise sound">
+                    <span class="volume-symbol" aria-hidden="true">+</span>
+                </a>
+            </div>
+        </section>
+        <nav class="screen-navigation" aria-label="Sound level navigation">
+            <a class="button" href="sound-settings.html"><span aria-hidden="true">←</span> Back</a>
+            <a class="button" href="timer.html">Next <span aria-hidden="true">→</span></a>
+        </nav>
+    </main>
+    <script src="../../js/app.js"></script>
+</body>
+</html>

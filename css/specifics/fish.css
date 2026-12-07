@@ -1,0 +1,29 @@
+.experience-screen--fish {
+    --scene-fallback: #138ba1;
+    background-image: url("../../assets/bgs/fish.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.experience-screen--fish .experience-target--fish {
+    top: 4%;
+    left: 61%;
+}
+
+.experience-screen--fish .experience-target--waves {
+    bottom: 10%;
+    left: 19%;
+}
+
+@media (max-width: 600px) {
+    .experience-screen--fish .experience-target--fish {
+        top: 16%;
+        right: 7%;
+        left: auto;
+    }
+
+    .experience-screen--fish .experience-target--waves {
+        bottom: 8%;
+        left: 7%;
+    }
+}

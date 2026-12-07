@@ -1,0 +1,28 @@
+.experience-screen--beach {
+    --scene-fallback: #315451;
+    background-image: url("../../assets/bgs/beach.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.experience-screen--beach .experience-target--waves {
+    top: 37%;
+    left: 23.5%;
+}
+
+.experience-screen--beach .experience-target--steps {
+    right: 9.5%;
+    bottom: 10%;
+}
+
+@media (max-width: 600px) {
+    .experience-screen--beach .experience-target--waves {
+        top: 34%;
+        left: 8%;
+    }
+
+    .experience-screen--beach .experience-target--steps {
+        right: 8%;
+        bottom: 12%;
+    }
+}

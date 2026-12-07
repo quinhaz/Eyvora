@@ -1,0 +1,7 @@
+.message-screen {
+    place-items: center;
+}
+
+.message-panel {
+    min-height: min(58vh, 36rem);
+}

@@ -1,0 +1,56 @@
+.sound-settings-content {
+    align-self: start;
+    padding-top: clamp(7rem, 18vh, 12rem);
+}
+
+.sound-options {
+    display: grid;
+    width: min(100%, 40rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: clamp(7rem, 20vh, 13rem) auto 0;
+}
+
+.sound-option {
+    display: grid;
+    min-height: clamp(5rem, 11vh, 8rem);
+    background: var(--color-green);
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    place-items: center;
+    transition: background-color 150ms ease;
+}
+
+.sound-option:hover {
+    background: #6da768;
+}
+
+.sound-option--off {
+    border-radius: 1.25rem 0 0 1.25rem;
+}
+
+.sound-option--on {
+    border-left: 0.6rem solid #123d35;
+    border-radius: 0 1.25rem 1.25rem 0;
+}
+
+@media (max-width: 600px) {
+    .sound-options {
+        margin-top: 16vh;
+    }
+
+    .sound-option {
+        min-height: 4.25rem;
+    }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+    .sound-settings-content {
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        padding-block: 3.5rem 4rem;
+    }
+
+    .sound-options {
+        margin-block: auto;
+    }
+}

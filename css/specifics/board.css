@@ -1,0 +1,29 @@
+.experience-screen--board {
+    --scene-fallback: #298aa0;
+    background-image: url("../../assets/bgs/board.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.experience-screen--board .experience-target--board {
+    top: 4%;
+    left: 61%;
+}
+
+.experience-screen--board .experience-target--waves {
+    bottom: 10%;
+    left: 20%;
+}
+
+@media (max-width: 600px) {
+    .experience-screen--board .experience-target--board {
+        top: 18%;
+        right: 7%;
+        left: auto;
+    }
+
+    .experience-screen--board .experience-target--waves {
+        bottom: 8%;
+        left: 7%;
+    }
+}

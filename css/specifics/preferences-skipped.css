@@ -1,0 +1,8 @@
+.message-screen {
+    place-items: center;
+}
+
+.message-panel {
+    min-height: auto;
+    background: transparent;
+}

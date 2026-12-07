@@ -1,0 +1,4 @@
+.sound-level-screen--up .volume-control--selected {
+    filter: drop-shadow(0 0 0.75rem rgba(120, 179, 110, 0.6));
+    transform: scale(1.1);
+}

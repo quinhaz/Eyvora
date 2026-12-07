@@ -1,0 +1,18 @@
+.experience-screen--swim {
+    --scene-fallback: #588b92;
+    background-image: url("../../assets/bgs/swim.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.experience-screen--swim .experience-target--pool {
+    top: 40%;
+    right: 10%;
+}
+
+@media (max-width: 600px) {
+    .experience-screen--swim .experience-target--pool {
+        top: 40%;
+        right: 7%;
+    }
+}

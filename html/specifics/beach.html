@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#135d69">
+    <title>Beach | EYVORA</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/specifics/beach.css">
+</head>
+<body>
+    <main class="screen experience-screen experience-screen--beach">
+        <div class="scene-tint" aria-hidden="true"></div>
+        <nav class="experience-tools" aria-label="Session controls">
+            <a class="experience-back" href="timer.html" aria-label="Return to session settings">←</a>
+            <button class="experience-pause" type="button" data-pause aria-label="Pause session"></button>
+        </nav>
+        <a class="experience-target experience-target--waves" href="swim.html" aria-label="Explore the water">
+            <span class="sr-only">Explore the water</span>
+        </a>
+        <a class="experience-target experience-target--steps" href="sand.html" aria-label="Walk along the beach">
+            <span class="sr-only">Walk along the beach</span>
+        </a>
+        <dialog class="pause-dialog" id="pause-dialog">
+            <h2>Session Paused</h2>
+            <nav class="pause-dialog__actions" aria-label="Paused session options">
+                <a class="button" href="../index.html" aria-label="Return home">⌂</a>
+                <button class="button" type="button" data-resume>Resume</button>
+                <a class="button" href="finish.html" aria-label="Finish session">×</a>
+            </nav>
+        </dialog>
+    </main>
+    <script src="../../js/app.js"></script>
+</body>
+</html>

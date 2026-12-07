@@ -1,0 +1,9 @@
+.splash-screen .brand-mark {
+    filter: brightness(1.15);
+}
+
+.splash-screen::after {
+    background:
+        radial-gradient(ellipse at 52% 39%, rgba(196, 226, 194, 0.18), transparent 28%),
+        linear-gradient(90deg, rgba(7, 37, 33, 0.18), rgba(7, 37, 33, 0.03));
+}
