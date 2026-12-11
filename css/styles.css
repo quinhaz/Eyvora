@@ -365,10 +365,14 @@ button {
     --target-sheet: url("../assets/buttons/footsteps.png");
 }
 
-.experience-screen--swim .experience-target--pool,
-.experience-screen--board .experience-target--board,
-.experience-screen--fish .experience-target--fish {
+.experience-screen--swim .experience-target--pool{
     --target-sheet: url("../assets/buttons/board.png");
+}
+.experience-screen--board .experience-target--board{
+    --target-sheet: url("../assets/buttons/board.png");
+}
+.experience-screen--fish .experience-target--fish {
+    --target-sheet: url("../assets/buttons/fish.jpg");
 }
 
 .experience-screen--dive .experience-target--dive {

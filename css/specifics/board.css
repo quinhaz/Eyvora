@@ -5,24 +5,26 @@
     background-size: cover;
 }
 
-.experience-screen--board .experience-target--board {
+/* this goes to beach */
+.experience-screen--board .experience-target--beach {
     top: 4%;
     left: 61%;
 }
 
-.experience-screen--board .experience-target--waves {
+/* this goes to dive */
+.experience-screen--board .experience-target--dive {
     bottom: 10%;
     left: 20%;
 }
 
 @media (max-width: 600px) {
-    .experience-screen--board .experience-target--board {
+    .experience-screen--board .experience-target--beach {
         top: 18%;
         right: 7%;
         left: auto;
     }
 
-    .experience-screen--board .experience-target--waves {
+    .experience-screen--board .experience-target--dive {
         bottom: 8%;
         left: 7%;
     }

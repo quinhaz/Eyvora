@@ -15,7 +15,7 @@
             <a class="experience-back" href="board.html" aria-label="Back to board activity">←</a>
             <button class="experience-pause" type="button" data-pause aria-label="Pause session"></button>
         </nav>
-        <a class="experience-target experience-target--dive" href="fish.html" aria-label="Continue to the fish activity">
+        <a class="experience-target experience-target--fish" href="fish.html" aria-label="Continue to the fish activity">
             <span class="sr-only">Continue to the fish activity</span>
         </a>
         <dialog class="pause-dialog" id="pause-dialog">
@@ -26,6 +26,23 @@
                 <a class="button" href="finish.html" aria-label="Finish session">×</a>
             </nav>
         </dialog>
+        <!-- <script>
+            fetch('../pause_menu.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Pause menu unavailable');
+                    return response.text();
+                })
+                .then(html => {
+                    const documentSource = new DOMParser().parseFromString(html, 'text/html');
+                    const pauseMenu = documentSource.querySelector('.pause-dialog') || documentSource.body;
+                    const pauseDialog = document.getElementById('pause-dialog');
+
+                    if (pauseDialog && pauseMenu) {
+                        pauseDialog.innerHTML = pauseMenu.innerHTML;
+                    }
+                })
+                .catch(() => {});
+        </script> -->
     </main>
     <script src="../../js/app.js"></script>
 </body>

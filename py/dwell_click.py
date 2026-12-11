@@ -207,9 +207,28 @@ import math
 import threading
 import time
 import tkinter as tk
-import pyautogui
 
-# Disable pyautogui's built-in pause and corner fail-safe so eye movement is instant
+# Use Windows-native mouse APIs instead of an external pyautogui dependency.
+class _PyAutoGUICompat:
+    PAUSE = 0
+    FAILSAFE = False
+
+    @staticmethod
+    def size():
+        return (
+            ctypes.windll.user32.GetSystemMetrics(0),
+            ctypes.windll.user32.GetSystemMetrics(1),
+        )
+
+    @staticmethod
+    def click(x, y):
+        ctypes.windll.user32.SetCursorPos(int(x), int(y))
+        ctypes.windll.user32.mouse_event(0x0002, 0, 0, 0, 0)  # left down
+        ctypes.windll.user32.mouse_event(0x0004, 0, 0, 0, 0)  # left up
+
+pyautogui = _PyAutoGUICompat()
+
+# Disable pyautogui-style pauses and fail-safe for instant eye movement.
 pyautogui.PAUSE = 0
 pyautogui.FAILSAFE = False
 

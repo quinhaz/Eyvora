@@ -5,13 +5,13 @@
     background-size: cover;
 }
 
-.experience-screen--dive .experience-target--dive {
+.experience-screen--dive .experience-target--fish {
     top: 24%;
     right: 8%;
 }
 
 @media (max-width: 600px) {
-    .experience-screen--dive .experience-target--dive {
+    .experience-screen--dive .experience-target--fish {
         top: 35%;
         right: 7%;
     }

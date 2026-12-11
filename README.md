@@ -28,3 +28,6 @@ Windows eye-tracking scripts are in `py/`:
 
 
 environment + sound setting pages; basic layouts; toggle sound on/off; js for user preferences save iin local storage; responsiveness sizes
+
+
+py .\dwell_click.py
