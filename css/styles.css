@@ -342,9 +342,9 @@ button {
     height: calc(100% - 0.6rem);
     padding: 5px;
     background-image: var(--target-sheet);
-    background-position: center top;
+    background-position: var(--target-position, center top);
     background-repeat: no-repeat;
-    background-size: 100% 300%;
+    background-size: var(--target-size, 100% 300%);
     background-clip: content-box;
     content: "";
 }
@@ -356,8 +356,7 @@ button {
 
 .experience-screen--beach .experience-target--waves,
 .experience-screen--board .experience-target--waves,
-.experience-screen--fish .experience-target--waves,
-.experience-screen--sand .experience-target--sand {
+.experience-screen--sand .experience-target--waves {
     --target-sheet: url("../assets/buttons/watch waves.png");
 }
 
@@ -365,18 +364,27 @@ button {
     --target-sheet: url("../assets/buttons/footsteps.png");
 }
 
-.experience-screen--swim .experience-target--pool{
+.experience-screen--swim .experience-target--pool,
+.experience-screen--fish .experience-target--board {
     --target-sheet: url("../assets/buttons/board.png");
-}
-.experience-screen--board .experience-target--board{
-    --target-sheet: url("../assets/buttons/board.png");
-}
-.experience-screen--fish .experience-target--fish {
-    --target-sheet: url("../assets/buttons/fish.jpg");
 }
 
-.experience-screen--dive .experience-target--dive {
-    --target-sheet: url("../assets/buttons/coast.png");
+.experience-screen--board .experience-target--beach {
+    --target-sheet: url("../assets/buttons/beach.svg");
+    --target-size: 72% 72%;
+    --target-position: center;
+}
+
+.experience-screen--dive .experience-target--fish {
+    --target-sheet: url("../assets/buttons/fish.svg");
+    --target-size: 72% 72%;
+    --target-position: center;
+}
+
+.experience-screen--fish .experience-target--dive {
+    --target-sheet: url("../assets/buttons/dive.svg");
+    --target-size: 72% 72%;
+    --target-position: center;
 }
 
 .pause-dialog {

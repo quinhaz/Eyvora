@@ -7,42 +7,19 @@
     <title>Walking in the Sand | EYVORA</title>
     <link rel="stylesheet" href="../../css/styles.css">
     <link rel="stylesheet" href="../../css/specifics/sand.css">
+    <link rel="stylesheet" href="../../css/specifics/pause_menu.css">
 </head>
 <body>
     <main class="screen experience-screen experience-screen--sand">
         <div class="scene-tint" aria-hidden="true"></div>
         <nav class="experience-tools" aria-label="Session controls">
-            <a class="experience-back" href="fish.html" aria-label="Back to fish activity">←</a>
+            <a class="experience-back" href="beach.html" data-history-back aria-label="Go back">←</a>
             <button class="experience-pause" type="button" data-pause aria-label="Pause session"></button>
         </nav>
-        <a class="experience-target experience-target--sand" href="finish.html" aria-label="Finish this session">
-            <span class="sr-only">Finish this session</span>
+        <a class="experience-target experience-target--waves" href="swim.html" aria-label="Return to swimming">
+            <span class="sr-only">Return to swimming</span>
         </a>
-        <dialog class="pause-dialog" id="pause-dialog">
-            <h2>Session Paused</h2>
-            <nav class="pause-dialog__actions" aria-label="Paused session options">
-                <a class="button" href="../index.html" aria-label="Return home">⌂</a>
-                <button class="button" type="button" data-resume>Resume</button>
-                <a class="button" href="finish.html" aria-label="Finish session">×</a>
-            </nav>
-        </dialog>
-        <!-- <script>
-            fetch('../pause_menu.html')
-                .then(response => {
-                    if (!response.ok) throw new Error('Pause menu unavailable');
-                    return response.text();
-                })
-                .then(html => {
-                    const documentSource = new DOMParser().parseFromString(html, 'text/html');
-                    const pauseMenu = documentSource.querySelector('.pause-dialog') || documentSource.body;
-                    const pauseDialog = document.getElementById('pause-dialog');
-
-                    if (pauseDialog && pauseMenu) {
-                        pauseDialog.innerHTML = pauseMenu.innerHTML;
-                    }
-                })
-                .catch(() => {});
-        </script> -->
+        <dialog class="pause-dialog" id="pause-dialog"></dialog>
     </main>
     <script src="../../js/app.js"></script>
 </body>

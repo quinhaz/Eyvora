@@ -5,14 +5,12 @@
     background-size: cover;
 }
 
-/* this goes to beach */
 .experience-screen--board .experience-target--beach {
     top: 4%;
     left: 61%;
 }
 
-/* this goes to dive */
-.experience-screen--board .experience-target--dive {
+.experience-screen--board .experience-target--waves {
     bottom: 10%;
     left: 20%;
 }
@@ -24,7 +22,7 @@
         left: auto;
     }
 
-    .experience-screen--board .experience-target--dive {
+    .experience-screen--board .experience-target--waves {
         bottom: 8%;
         left: 7%;
     }

@@ -7,37 +7,18 @@
     <title>Session Complete | EYVORA</title>
     <link rel="stylesheet" href="../../css/styles.css">
     <link rel="stylesheet" href="../../css/specifics/preferences-skipped.css">
+    <link rel="stylesheet" href="../../css/specifics/pause_menu.css">
 </head>
 <body>
     <main class="screen setup-screen message-screen">
+        <nav class="experience-tools" aria-label="Session controls">
+            <button class="experience-pause" type="button" data-pause aria-label="Pause session"></button>
+        </nav>
         <section class="message-panel" aria-labelledby="skipped-title">
             <h1 id="skipped-title">It’s all for today!</h1>
         </section>
+        <dialog class="pause-dialog" id="pause-dialog"></dialog>
     </main>
-    <dialog class="pause-dialog" id="pause-dialog">
-            <h2>Session Paused</h2>
-            <nav class="pause-dialog__actions" aria-label="Paused session options">
-                <a class="button" href="../index.html" aria-label="Return home">⌂</a>
-                <button class="button" type="button" data-resume>Resume</button>
-                <a class="button" href="finish.html" aria-label="Finish session">×</a>
-            </nav>
-        </dialog>
-        <!-- <script>
-            fetch('../pause_menu.html')
-                .then(response => {
-                    if (!response.ok) throw new Error('Pause menu unavailable');
-                    return response.text();
-                })
-                .then(html => {
-                    const documentSource = new DOMParser().parseFromString(html, 'text/html');
-                    const pauseMenu = documentSource.querySelector('.pause-dialog') || documentSource.body;
-                    const pauseDialog = document.getElementById('pause-dialog');
-
-                    if (pauseDialog && pauseMenu) {
-                        pauseDialog.innerHTML = pauseMenu.innerHTML;
-                    }
-                })
-                .catch(() => {});
-        </script> -->
+    <script src="../../js/app.js"></script>
 </body>
 </html>

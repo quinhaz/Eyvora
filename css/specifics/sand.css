@@ -5,13 +5,13 @@
     background-size: cover;
 }
 
-.experience-screen--sand .experience-target--sand {
+.experience-screen--sand .experience-target--waves {
     top: 4%;
     right: 12%;
 }
 
 @media (max-width: 600px) {
-    .experience-screen--sand .experience-target--sand {
+    .experience-screen--sand .experience-target--waves {
         top: 18%;
         right: 7%;
     }
