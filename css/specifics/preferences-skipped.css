@@ -3,6 +3,25 @@
 }
 
 .message-panel {
-    min-height: auto;
-    background: transparent;
+    width: min(62vw, 61rem);
+    min-height: min(42vh, 28rem);
+    padding: clamp(1.5rem, 5vw, 5rem);
+    border-radius: 1.25rem;
+    background: #5e8550;
+}
+
+.message-panel h1 {
+    font-size: clamp(1.125rem, 2.5vw, 2.25rem);
+}
+
+.message-panel p {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+@media (max-width: 600px) {
+    .message-panel {
+        width: calc(100% - 2rem);
+        min-height: auto;
+        padding: 2rem 1.5rem;
+    }
 }
