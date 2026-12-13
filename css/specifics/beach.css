@@ -1,8 +1,5 @@
 .experience-screen--beach {
     --scene-fallback: #315451;
-    background-image: url("../../assets/bgs/beach.jpg");
-    background-position: center;
-    background-size: cover;
 }
 
 .experience-screen--beach .experience-target--waves {

@@ -1,8 +1,5 @@
 .experience-screen--sand {
     --scene-fallback: #3e3831;
-    background-image: url("../../assets/bgs/sand.jpg");
-    background-position: center;
-    background-size: cover;
 }
 
 .experience-screen--sand .experience-target--waves {

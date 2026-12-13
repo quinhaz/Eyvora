@@ -267,6 +267,15 @@ button {
     background: var(--scene-fallback, #135d69);
 }
 
+.scene-video {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+}
+
 .scene-tint {
     position: absolute;
     z-index: -1;
